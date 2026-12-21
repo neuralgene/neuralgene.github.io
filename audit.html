@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark audit — Neural Gene</title>
+<meta name="description" content="An independent audit of the published Nucleo benchmark scores: what reproduced, what did not, and what the headline numbers do and do not show.">
+<link rel="canonical" href="https://neuralgene.com.au/audit.html">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+<body id="top" class="audit-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="">Neural Gene</a><nav aria-label="Main"><a href="audit.html" aria-current="page">Audit</a><a href="ausrna.html">AusRNA</a><a href="founders.html">Founders</a><a href="contact.html">Contact</a></nav></header>
+<main id="main">
+
+<section class="wrap"><small><i></i> Independent audit &nbsp; / &nbsp; December 2026</small>
+<h1>What a benchmark score <em>does not</em> tell you<span>.</span></h1>
+<p>In December 2026 the authors of <a href="https://doi.org/10.64898/2026.12.07.771142">Nucleo</a> published scores for two versions of their RNA structure prediction system across 60 targets. We recalculated those published numbers independently, on ordinary hardware, and checked what the comparison supports.</p>
+<p>We did not run the models. Every prediction was made by the Nucleo authors. We analysed their published scores and their released reference structures.</p></section>
+
+<section class="wrap grid">
+<div><small>The headline result</small><h2>One comparison is robust. The other is not.</h2></div>
+<div>
+<p>Each system nominated five predictions per target. Comparing the authors’ <strong>first choice</strong> gives a different answer from comparing the <strong>best of the five</strong>, because picking the best of five requires already knowing the reference structure.</p>
+<table>
+<caption>Mean TM-score across 60 paired targets, post-CASP minus CASP fleet. Higher is better.</caption>
+<thead><tr><th scope="col">Selection rule</th><th scope="col">Difference</th><th scope="col">95% interval</th></tr></thead>
+<tbody>
+<tr><th scope="row">First choice (rank one)</th><td>+0.0712</td><td>+0.035 to +0.111</td></tr>
+<tr><th scope="row">Best of five</th><td>+0.0292</td><td>+0.0004 to +0.059</td></tr>
+</tbody>
+</table>
+<p>The first-choice advantage is more than twice the best-of-five advantage, and it is the one a researcher could actually obtain in advance.</p>
+<p><strong>The best-of-five interval reaches zero.</strong> Its lower bound sits within one thousandth of zero, and it changes sign depending on how many resampling draws are used: negative at one to five thousand draws, marginally positive at ten thousand and above. A result whose sign depends on a resampling setting should not be read as an established difference. The first-choice lower bound, by contrast, stays near +0.035 under every setting we tried.</p>
+</div></section>
+
+<section class="wrap grid">
+<div><small>Concentration and fallbacks</small><h2>How much rests on how little</h2></div>
+<div>
+<p>Three of the 60 targets account for roughly 64 per cent of the net difference. Removing any single target leaves the direction of both comparisons unchanged, but the margin depends heavily on a handful of observations.</p>
+<p>404 of the 9,000 published structure records are relaxation fallbacks. On four targets, every one of the 75 post-CASP samples is a fallback. Restricting the panel to the 18 targets with no fallback at all leaves 18 paired observations, which is too few to settle the question either way.</p>
+</div></section>
+
+<section class="wrap grid">
+<div><small>Confidence</small><h2>The model is more confident than it is accurate</h2></div>
+<div>
+<p>Nucleo reports a confidence score alongside each prediction. Across the published subset, that score ranks predictions reasonably well but overstates how accurate they are.</p>
+<table>
+<caption>Post-CASP RNA pTM against observed TM-score, 900 published observations.</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rank correlation</th><td>0.811</td></tr>
+<tr><th scope="row">Average confidence minus observed score</th><td>+0.138</td></tr>
+</tbody>
+</table>
+<p>These are pooled, descriptive figures. They do not establish how well confidence picks the best of several candidates for one target, whether the probabilities are calibrated, or how any of this behaves on future targets. Repeated samples of the same target are not independent. We fitted no calibrator and selected no hyperparameter.</p>
+<p>The authors of Nucleo state the same limitation themselves: within a single target, their confidence still falls short of selecting the best sample.</p>
+</div></section>
+
+<section class="wrap grid">
+<div><small>Reference structures</small><h2>Checked against the coordinates</h2></div>
+<div>
+<p>A published benchmark reports how many residues each reference structure contains. We checked that number against the reference structures themselves for all 32 targets whose references are public. <strong>All 32 agree exactly.</strong> We separately re-fetched the 27 references that correspond to Protein Data Bank entries and compared them with the current archive. <strong>All 27 agree.</strong></p>
+<p>Counting them correctly is less simple than it sounds, and the method matters more than the result. Residues must be identified from each file’s own description of its polymer, not from residue names: one reference contains a modified nucleotide written as a non-standard record, and another contains a protein chain and two DNA chains alongside its RNA. A count based on names alone reports the wrong number for both, and does so silently.</p>
+<p>Nine of the 32 references resolve substantially less than the full molecule: two resolve barely half of it, and the median is 96 per cent. Scores are computed only over resolved atoms, so a panel average combines quantities measured over materially different fractions of their molecules.</p>
+</div></section>
+
+<section class="wrap"><small>Limits</small><h2>What this audit does <em>not</em> show</h2>
+<p>This comparison is between <strong>two versions of Nucleo</strong>. It says nothing about how Nucleo compares with AlphaFold 3, Protenix or any other method. The widely reported figures for those comparisons are the authors’ own and we have not checked them.</p>
+<p>We ran no predictions. 28 of the 60 targets have inputs and references that were not released, so a complete independent rerun is not possible from the public material. The intervals treat targets as independent, which related structures and shared experimental history make optimistic. Comparisons across subgroups were chosen after the scores were known, and should be read as exploratory.</p>
+<p>A number can be reconstructible even when the experiment behind it cannot be repeated. That distinction is the point of this exercise.</p></section>
+
+<section class="wrap grid">
+<div><small>Why we publish this</small><h2>Nobody checks RNA benchmarks continuously</h2></div>
+<div>
+<p>Protein structure prediction has a continuously updated public assessment. RNA has a biennial community experiment with a small number of targets, and little in between. Between one assessment and the next, published numbers go largely unchecked while scientists plan experiments around them.</p>
+<p>We think Australia should be able to check biomolecular AI, not only consume it. This audit is where we start.</p>
+<p><a href="contact.html">Discuss an independent review →</a></p>
+</div></section>
+
+</main>
+<footer class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="">Neural Gene</a><a href="#top">Back to top ↑</a></footer>
+</body></html>
