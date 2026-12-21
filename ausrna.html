@@ -25,8 +25,8 @@
 <p>So far, we have audited published benchmark scores from the Nucleo authors. The predictions were theirs. We have no validated AusRNA model or prediction service available today.</p></section>
 <section class="wrap grid"><div><small>Current work</small><h2>First priorities</h2>
 <p>Both start from what the audit found: the first choice of a strong model scored no better than one of its own samples picked at random.</p></div>
-<div><article><small class="status">In development</small><h3>AusRNA-Panel</h3><p>A record of RNA structures as they are released each week, kept so that models can be compared on structures that entered the public archive after the models were made. <a href="panel.html">How the panel works →</a></p></article>
-<article><small class="status">Research</small><h3>AusRNA-QA</h3><p>Estimate where a structure is uncertain, check how often confidence matches observed accuracy, and choose among candidates from any model. We will not fit or tune any method on the targets we evaluate with.</p></article></div></section>
+<div><article><small class="status">Research</small><h3>AusRNA-QA</h3><p>Estimate where a structure is uncertain, check how often confidence matches observed accuracy, and choose among candidates from any model. This test comes first. We will not fit or tune any method on the targets we evaluate with.</p></article>
+<article><small class="status">In development</small><h3>AusRNA-Panel</h3><p>A record of RNA structures as they are released each week, kept so that models can be compared on structures that entered the public archive after the models were made. Scoring waits on the selection test. <a href="panel.html">How the panel works →</a></p></article></div></section>
 <section class="wrap grid"><div><small>Longer-term research</small><h2>Beyond measurement</h2>
 <p>We are not training a folding model today. Capable open models exist, and we would rather build on them than repeat them.</p></div>
 <div><article><h3>AusRNA-2D and AusRNA-3D</h3><p>Secondary and tertiary structure for RNA families that a model has never seen, where related sequences offer few clues.</p></article>
