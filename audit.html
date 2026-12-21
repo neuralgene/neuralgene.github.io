@@ -38,7 +38,7 @@
 </tbody>
 </table>
 <p>The first-choice advantage is more than twice the best-of-five advantage, and it is the one a researcher could actually obtain in advance.</p>
-<p><strong>The best-of-five interval reaches zero.</strong> Its lower bound sits within one thousandth of zero, and it changes sign depending on how many resampling draws are used: negative at one to five thousand draws, marginally positive at ten thousand and above. A result whose sign depends on a resampling setting should not be read as an established difference. The first-choice lower bound, by contrast, stays near +0.035 under every setting we tried.</p>
+<p><strong>The best-of-five result is marginal.</strong> The reported interval is +0.0004 to +0.059. Its lower bound sits within one thousandth of zero, and it changes sign depending on how many resampling draws are used: negative at one to five thousand draws, marginally positive at ten thousand and above. A result whose sign depends on a resampling setting should not be read as an established difference. The first-choice lower bound, by contrast, stays near +0.035 under every setting we tried.</p>
 </div></section>
 
 <section class="wrap grid">
@@ -93,13 +93,13 @@
 
 <section class="wrap"><small>Limits</small><h2>What this audit does <em>not</em> show</h2>
 <p>This comparison is between <strong>two versions of Nucleo</strong>. It says nothing about how Nucleo compares with AlphaFold 3, Protenix or any other method. The widely reported figures for those comparisons are the authors’ own and we have not checked them.</p>
-<p>We ran no predictions. 28 of the 60 targets have inputs and references that were not released, so a complete independent rerun is not possible from the public material. The intervals above treat targets as independent. Several targets are the same RNA in two states or constructs. When we resampled those together, as 48 units and not 60, the first-choice interval stayed clear of zero (+0.032 to +0.117) and the best-of-five interval crossed it (−0.003 to +0.066). That grouping is ours, made from the published target names after the scores were known. Comparisons across subgroups were chosen after the scores were known, and should be read as exploratory.</p>
+<p>We ran no predictions. 28 of the 60 targets have inputs and references that were not released, so a complete independent rerun is not possible from the public material. The intervals above treat targets as independent. Several targets are the same RNA in two states or constructs. When we resampled those together, as 48 units and not 60, the first-choice interval stayed clear of zero (+0.032 to +0.117) and the best-of-five interval became −0.003 to +0.066. That grouping is ours, made from the published target names after the scores were known. Comparisons across subgroups were chosen after the scores were known, and should be read as exploratory.</p>
 <p>A number can be reconstructible even when the experiment behind it cannot be repeated. That distinction is the point of this exercise.</p></section>
 
 <section class="wrap grid">
 <div><small>Why we publish this</small><h2>Who checks RNA benchmarks independently?</h2></div>
 <div>
-<p>Protein structure prediction has a continuously updated public assessment. RNA has a biennial community experiment with a small number of targets. Leaderboards that update more often have begun to appear, run by groups that also build the models being ranked. Published numbers still go largely unchecked by anyone without a model of their own, while scientists plan experiments around them.</p>
+<p>CASP and RNA-Puzzles assess RNA structure methods in community experiments. A free RNA leaderboard, RiboArena, scores some methods on recent structures. It is run by a group whose own model ranks first, and it reports mean and best-candidate scores. Those efforts do not sell a private recalculation of a published claim. This audit is that kind of check.</p>
 <p>We think Australia should be able to check biomolecular AI, not only consume it. This audit is where we start.</p>
 <p><a href="contact.html">Discuss an independent review →</a></p>
 </div></section>
