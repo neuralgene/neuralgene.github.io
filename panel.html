@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The weekly panel — Neural Gene</title>
+<meta name="description" content="A weekly record of newly released RNA structures, so that open prediction models can be compared on structures released after the models were made.">
+<link rel="canonical" href="https://neuralgene.com.au/panel.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neural Gene">
+<meta property="og:title" content="The weekly panel — Neural Gene">
+<meta property="og:description" content="A weekly record of newly released RNA structures, so that open prediction models can be compared on structures released after the models were made.">
+<meta property="og:url" content="https://neuralgene.com.au/panel.html">
+<meta property="og:image" content="https://neuralgene.com.au/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+<body id="top" class="panel-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="">Neural Gene</a><nav aria-label="Main"><a href="audit.html">Audit</a><a href="panel.html" aria-current="page">Panel</a><a href="ausrna.html">AusRNA</a><a href="founders.html">Founders</a><a href="contact.html">Contact</a></nav></header>
+<main id="main">
+<section class="wrap"><small><i></i> Weekly panel &nbsp; / &nbsp; In development</small>
+<h1>A test that keeps <em>moving</em><span>.</span></h1>
+<p>A fixed benchmark gets old. Once its targets are known, methods are tuned towards them, and nobody can tell skill from familiarity. Every Wednesday the Protein Data Bank releases new experimental structures. The ones that contain RNA are a fresh set of questions that no existing model was built to answer.</p>
+<p>We have built the first part: a tool that records each week’s RNA entries with the time we retrieved them. No model has been run on them and nothing has been scored.</p></section>
+
+<section class="wrap grid">
+<div><small>Eight weeks of releases</small><h2>What arrives each week</h2></div>
+<div>
+<p>We surveyed the eight weekly releases from 28 October to 16 December 2026.</p>
+<table>
+<caption>RNA-containing entries released by the Protein Data Bank, eight weekly windows.</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Count</th></tr></thead>
+<tbody>
+<tr><th scope="row">Entries containing RNA</th><td>182</td></tr>
+<tr><th scope="row">RNA molecules described in those entries</th><td>453</td></tr>
+<tr><th scope="row">Distinct RNA sequences</th><td>210</td></tr>
+</tbody>
+</table>
+<p>About a third of those molecules are ribosome-sized and about a fifth are short fragments. Which entries make a fair test is a design decision we have not yet made, and we will fix it before any result is seen.</p>
+</div></section>
+
+<section class="wrap grid">
+<div><small>What this is, and is not</small><h2>A temporal hold-out</h2></div>
+<div>
+<p>The panel supports one statement: these coordinates were not in the public archive before their release date. That is useful, and it is weaker than it sounds.</p>
+<p>A model can meet a structure before its release in several ways. It may have been trained on another model’s predictions. Its sequence data may include the molecule or its relatives. It may search current databases when it runs. Deposits are also often held for months before release, and may appear in a preprint first.</p>
+<p>For those reasons we describe every result from this panel as a temporal hold-out, and we show the relevant dates beside it.</p>
+</div></section>
+
+<section class="wrap grid">
+<div><small>Rules we have set</small><h2>Fixed before any result</h2></div>
+<div>
+<article><h3>No fitting on the panel</h3><p>Panel entries are for evaluation only. Nothing is trained, calibrated or selected on them.</p></article>
+<article><h3>Analysis decided first</h3><p>The scoring method, the comparison and the handling of failures are written down before outcomes are seen.</p></article>
+<article><h3>Failures stay in</h3><p>A prediction that fails or is implausible is reported, not dropped.</p></article>
+<article><h3>Related structures counted together</h3><p>Two states of one molecule are not two independent tests.</p></article>
+<p><a href="contact.html">Suggest what the panel should measure →</a></p>
+</div></section>
+</main>
+<footer class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="">Neural Gene</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

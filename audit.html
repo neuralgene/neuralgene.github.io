@@ -5,12 +5,19 @@
 <title>Benchmark audit — Neural Gene</title>
 <meta name="description" content="An independent audit of the published Nucleo benchmark scores: what reproduced, what did not, and what the headline numbers do and do not show.">
 <link rel="canonical" href="https://neuralgene.com.au/audit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neural Gene">
+<meta property="og:title" content="Benchmark audit — Neural Gene">
+<meta property="og:description" content="An independent audit of the published Nucleo benchmark scores: what reproduced, what did not, and what the headline numbers do and do not show.">
+<meta property="og:url" content="https://neuralgene.com.au/audit.html">
+<meta property="og:image" content="https://neuralgene.com.au/card.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="site.js"></script>
 <body id="top" class="audit-page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="">Neural Gene</a><nav aria-label="Main"><a href="audit.html" aria-current="page">Audit</a><a href="ausrna.html">AusRNA</a><a href="founders.html">Founders</a><a href="contact.html">Contact</a></nav></header>
+<header class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="">Neural Gene</a><nav aria-label="Main"><a href="audit.html" aria-current="page">Audit</a><a href="panel.html">Panel</a><a href="ausrna.html">AusRNA</a><a href="founders.html">Founders</a><a href="contact.html">Contact</a></nav></header>
 <main id="main">
 
 <section class="wrap"><small><i></i> Independent audit &nbsp; / &nbsp; December 2026</small>
@@ -32,6 +39,24 @@
 </table>
 <p>The first-choice advantage is more than twice the best-of-five advantage, and it is the one a researcher could actually obtain in advance.</p>
 <p><strong>The best-of-five interval reaches zero.</strong> Its lower bound sits within one thousandth of zero, and it changes sign depending on how many resampling draws are used: negative at one to five thousand draws, marginally positive at ten thousand and above. A result whose sign depends on a resampling setting should not be read as an established difference. The first-choice lower bound, by contrast, stays near +0.035 under every setting we tried.</p>
+</div></section>
+
+<section class="wrap grid">
+<div><small>Choosing among samples</small><h2>The first choice was no better than chance</h2></div>
+<div>
+<p>The authors published scores for all 75 structures each system generated per target, not only the five it nominated. That shows what the nomination rule achieves.</p>
+<table>
+<caption>Mean TM-score across 60 targets, post-CASP model.</caption>
+<thead><tr><th scope="col">Which structure</th><th scope="col">Mean TM-score</th></tr></thead>
+<tbody>
+<tr><th scope="row">The model’s first choice</th><td>0.597</td></tr>
+<tr><th scope="row">One of the 75 samples, picked at random</th><td>0.597</td></tr>
+<tr><th scope="row">Best of the five nominated</th><td>0.621</td></tr>
+<tr><th scope="row">Best of all 75</th><td>0.657</td></tr>
+</tbody>
+</table>
+<p>The first choice and a random sample differ by −0.0001, with a 95 per cent interval of −0.010 to +0.009. For the older system the first choice was ahead of a random sample by +0.017, with an interval of −0.003 to +0.038.</p>
+<p>The best of the 75 is +0.060 above the first choice. Finding it requires the reference structure, and the figure rises with the number of samples by construction, so it is a ceiling on what better selection could add and not something a researcher can obtain. Samples from one model also resemble each other. Within those limits, selection is where this panel shows accuracy being left unused, and the gap is about as large as the first-choice difference between the two model versions.</p>
 </div></section>
 
 <section class="wrap grid">
@@ -60,14 +85,14 @@
 <section class="wrap grid">
 <div><small>Reference structures</small><h2>Checked against the coordinates</h2></div>
 <div>
-<p>A published benchmark reports how many residues each reference structure contains. We checked that number against the reference structures themselves for all 32 targets whose references are public. <strong>All 32 agree exactly.</strong> We separately re-fetched the 27 references that correspond to Protein Data Bank entries and compared them with the current archive. <strong>All 27 agree.</strong></p>
+<p>A published benchmark reports how many residues each reference structure contains. We checked that number against the reference structures themselves for all 32 targets whose references are public. <strong>All 32 agree exactly.</strong> We separately compared the references with the current Protein Data Bank archive. For 27 the reference and the deposited entry are the same molecule, and <strong>all 27 agree.</strong> For the other five the deposited molecule is much longer than the reference. Each reference corresponds to a part of its deposited entry, about a fifth of the molecule, and that part is what was predicted and scored. An earlier version of this page counted only the 27.</p>
 <p>Counting them correctly is less simple than it sounds, and the method matters more than the result. Residues must be identified from each file’s own description of its polymer, not from residue names: one reference contains a modified nucleotide written as a non-standard record, and another contains a protein chain and two DNA chains alongside its RNA. A count based on names alone reports the wrong number for both, and does so silently.</p>
 <p>Ten of the 32 references resolve less than 90 per cent of the molecule: two resolve barely half of it, and the median is 96 per cent. Scores are computed only over resolved atoms, so a panel average combines quantities measured over materially different fractions of their molecules.</p>
 </div></section>
 
 <section class="wrap"><small>Limits</small><h2>What this audit does <em>not</em> show</h2>
 <p>This comparison is between <strong>two versions of Nucleo</strong>. It says nothing about how Nucleo compares with AlphaFold 3, Protenix or any other method. The widely reported figures for those comparisons are the authors’ own and we have not checked them.</p>
-<p>We ran no predictions. 28 of the 60 targets have inputs and references that were not released, so a complete independent rerun is not possible from the public material. The intervals treat targets as independent, which related structures and shared experimental history make optimistic. Comparisons across subgroups were chosen after the scores were known, and should be read as exploratory.</p>
+<p>We ran no predictions. 28 of the 60 targets have inputs and references that were not released, so a complete independent rerun is not possible from the public material. The intervals above treat targets as independent. Several targets are the same RNA in two states or constructs. When we resampled those together, as 48 units and not 60, the first-choice interval stayed clear of zero (+0.032 to +0.117) and the best-of-five interval crossed it (−0.003 to +0.066). That grouping is ours, made from the published target names after the scores were known. Comparisons across subgroups were chosen after the scores were known, and should be read as exploratory.</p>
 <p>A number can be reconstructible even when the experiment behind it cannot be repeated. That distinction is the point of this exercise.</p></section>
 
 <section class="wrap grid">
