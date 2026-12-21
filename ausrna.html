@@ -3,27 +3,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AusRNA — Neural Gene</title>
-<meta name="description" content="Our planned Australian RNA foundation model programme and research platform.">
+<meta name="description" content="AusRNA is our research programme on the reliability of RNA structure prediction: checking published claims, and testing whether a predicted structure should be trusted.">
 <link rel="canonical" href="https://neuralgene.com.au/ausrna.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neural Gene">
+<meta property="og:title" content="AusRNA — Neural Gene">
+<meta property="og:description" content="AusRNA is our research programme on the reliability of RNA structure prediction: checking published claims, and testing whether a predicted structure should be trusted.">
+<meta property="og:url" content="https://neuralgene.com.au/ausrna.html">
+<meta property="og:image" content="https://neuralgene.com.au/card.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="site.js"></script>
 <body id="top" class="ausrna-page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="">Neural Gene</a><nav aria-label="Main"><a href="audit.html">Audit</a><a href="ausrna.html" aria-current="page">AusRNA</a><a href="founders.html">Founders</a><a href="contact.html">Contact</a></nav></header>
+<header class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="">Neural Gene</a><nav aria-label="Main"><a href="audit.html">Audit</a><a href="panel.html">Panel</a><a href="ausrna.html" aria-current="page">AusRNA</a><a href="founders.html">Founders</a><a href="contact.html">Contact</a></nav></header>
 <main id="main">
-<section class="wrap"><small><i></i> Flagship programme &nbsp; / &nbsp; Early research</small>
+<section class="wrap"><small><i></i> Research programme &nbsp; / &nbsp; Early research</small>
 <h1>AusRNA<span>.</span></h1>
-<p>Our goal is an Australian RNA foundation model and a research platform that lets scientists compare predicted structures, inspect uncertainty and export results for further study.</p>
+<p>AusRNA is our research programme on the reliability of RNA structure prediction. Open models can now generate many candidate structures for one RNA. The programme asks which candidate to use and how far to rely on it.</p>
 <p>So far, we have audited published benchmark scores from the Nucleo authors. The predictions were theirs. We have no validated AusRNA model or prediction service available today.</p></section>
-<section class="wrap grid"><div><small>Planned capabilities</small><h2>First priorities</h2>
-<p>Our first research question is how well predictions hold up for RNA families that a model has never seen.</p></div>
-<div><article><h3>AusRNA-2D</h3><p>Which bases pair with one another? We aim to predict secondary structure, including crossing pairs known as pseudoknots.</p></article>
-<article><h3>AusRNA-3D</h3><p>How does the molecule fold in space? We aim to predict tertiary structure and evaluate how closely its overall shape matches experimental observations.</p></article></div></section>
-<section class="wrap grid"><div><small>Longer-term research</small><h2>Beyond the first models</h2></div>
-<div><article><h3>AusRNA-LM</h3><p>Learn patterns across RNA sequences that could support several structural prediction tasks.</p></article>
+<section class="wrap grid"><div><small>Current work</small><h2>First priorities</h2>
+<p>Both start from what the audit found: the first choice of a strong model scored no better than one of its own samples picked at random.</p></div>
+<div><article><small class="status">Research</small><h3>AusRNA-QA</h3><p>Estimate where a structure is uncertain, check how often confidence matches observed accuracy, and choose among candidates from any model. This test comes first. We will not fit or tune any method on the targets we evaluate with.</p></article>
+<article><small class="status">In development</small><h3>AusRNA-Panel</h3><p>A record of RNA structures as they are released each week, kept so that models can be compared on structures that entered the public archive after the models were made. Scoring waits on the selection test. <a href="panel.html">How the panel works →</a></p></article></div></section>
+<section class="wrap grid"><div><small>Longer-term research</small><h2>Beyond measurement</h2>
+<p>We are not training a folding model today. Capable open models exist, and we would rather build on them than repeat them.</p></div>
+<div><article><h3>AusRNA-2D and AusRNA-3D</h3><p>Secondary and tertiary structure for RNA families that a model has never seen, where related sequences offer few clues.</p></article>
+<article><h3>AusRNA-LM</h3><p>Learn patterns across RNA sequences that could support several structural prediction tasks.</p></article>
 <article><h3>AusRNA-Complex</h3><p>Study how RNA takes shape alongside other molecules.</p></article>
-<article><h3>AusRNA-QA</h3><p>Estimate where a structure is uncertain and check how often confidence estimates match observed accuracy.</p></article>
 <a href="sovereign-ai.html">Who controls the model? →</a>
 <a href="contact.html">Discuss a research partnership →</a></div></section>
 </main>

@@ -2,34 +2,52 @@
 <html lang="en-AU">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Neural Gene — Independent RNA structure evaluation, Australia</title>
-<meta name="description" content="We audit published benchmarks for RNA structure prediction, independently and in Australia.">
+<title>Neural Gene — When can you trust an RNA structure prediction?</title>
+<meta name="description" content="Neural Gene independently checks published RNA structure claims and says what they do not support. From Melbourne, Australia.">
 <link rel="canonical" href="https://neuralgene.com.au/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neural Gene">
+<meta property="og:title" content="Neural Gene — When can you trust an RNA structure prediction?">
+<meta property="og:description" content="Neural Gene independently checks published RNA structure claims and says what they do not support. From Melbourne, Australia.">
+<meta property="og:url" content="https://neuralgene.com.au/">
+<meta property="og:image" content="https://neuralgene.com.au/card.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="site.js"></script>
 <body id="top" class="index-page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="">Neural Gene</a><nav aria-label="Main"><a href="audit.html">Audit</a><a href="ausrna.html">AusRNA</a><a href="founders.html">Founders</a><a href="contact.html">Contact</a></nav></header>
+<header class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="">Neural Gene</a><nav aria-label="Main"><a href="audit.html">Audit</a><a href="panel.html">Panel</a><a href="ausrna.html">AusRNA</a><a href="founders.html">Founders</a><a href="contact.html">Contact</a></nav></header>
 <main id="main">
 <div class="wrap hero">
 <div><small><i></i> Melbourne, Australia</small>
 <h1>Can you trust an RNA structure <em>prediction</em><span>?</span></h1>
-<p>We audit published benchmarks for RNA structure prediction, independently and in Australia. We have no model of our own to sell you, which is the point.</p>
-<div class="actions"><a class="button" href="audit.html">Read the Nucleo audit <b>→</b></a><a href="ausrna.html">Our research programme →</a></div></div>
+<p>Neural Gene independently checks published RNA structure claims and says what they do not support. We do not sell a folding model, so we can check everyone’s.</p>
+<div class="actions"><a class="button" href="audit.html">Read the Nucleo audit <b>→</b></a><a href="contact.html">Discuss a review →</a></div></div>
 <figure><canvas width="1240" height="1060" aria-label="Abstract illustration of a folded ribbon">Decorative folded ribbon</canvas><figcaption>01 &nbsp; / &nbsp; Fold study &nbsp; · &nbsp; Illustration</figcaption></figure>
 </div>
-<section id="ausrna"><div class="wrap grid">
-<div><small>Flagship research programme</small><h2>AusRNA</h2><small class="status">Early research</small></div>
-<div><h3>How reliable is a prediction for an unfamiliar RNA family?</h3>
-<p>Related sequences can offer clues about how RNA folds. For some families, those clues are scarce. We want to understand when a prediction can still be trusted, starting with base pairs and three-dimensional structure.</p>
-<a href="ausrna.html">See the research priorities →</a></div></div></section>
-<section class="wrap grid" id="founders"><div><small>Founders</small><h2>RNA and protein expertise</h2></div>
-<div><p>Dr Jaswinder Singh studies RNA structure. Dr Jaspreet Singh studies protein structure. Jaswinder wrote SPOT-RNA in <em>Nature Communications</em>, cited over 500 times. Jaspreet wrote three first-author methods for predicting protein structure without an alignment.</p>
+<section class="dark" id="findings"><div class="wrap">
+<small>What we measured in a published benchmark</small>
+<div class="stats">
+<div><strong>0.597 <span>=</span> 0.597</strong><p>The model’s first choice scored the same as one of its own 75 samples picked at random.</p></div>
+<div><strong>0.82 <span>/</span> 0.05</strong><p>How well confidence tracked accuracy across different RNAs, and across the samples of one RNA. It tells you which RNA is easy, not which sample is right.</p></div>
+<div><strong>+0.138</strong><p>Average confidence minus observed score. The model was surer than it was right.</p></div>
+</div>
+<p>Calculated across 60 targets from the scores published by the authors of Nucleo for their post-CASP model. The first figure is mean TM-score; the second is rank correlation. We ran no model and made no prediction. <a href="audit.html">Read the full audit →</a></p>
+</div></section>
+<section class="wrap grid" id="work"><div><small>What we do</small><h2>Three steps, one question</h2>
+<p>Open models now produce many candidate structures for an RNA. Which one should a scientist use, and is it good enough to act on?</p></div>
+<div>
+<article><small class="status">Published</small><h3>Benchmark audits</h3><p>We recalculate published results independently and report what they support. Every number is checked by two separate implementations.</p><div><a href="audit.html">The Nucleo audit →</a></div></article>
+<article><small class="status">Research</small><h3>Choosing among candidates</h3><p>Given several predicted structures from any model, which should you use, and should you rely on it at all? This is the next test, and it comes before any weekly scoring.</p><div><a href="ausrna.html">The research programme →</a></div></article>
+<article><small class="status">In development</small><h3>A weekly panel</h3><p>New RNA structures enter the public archive every week. A free leaderboard already scores some methods on recent structures. Ours would have to be independent, and report first choice as well as the best sample.</p><div><a href="panel.html">How the panel works →</a></div></article>
+</div></section>
+<section class="wrap grid" id="founders"><div><small>Founders</small><h2>Who does what</h2></div>
+<div><p>Jaswinder Singh leads research and technology. Jaspreet Singh leads operations and partnerships. Jaswinder wrote SPOT-RNA in <em>Nature Communications</em>, cited over 500 times. Jaspreet wrote three first-author methods for predicting protein structure without an alignment.</p>
 <div class="actions"><a href="founders.html">Meet the founders →</a><a id="research" href="research.html">Browse publications →</a></div></div></section>
-<section class="wrap grid"><div><small>Australian sovereignty</small><h2>Who controls the model?</h2></div>
-<div><p>We want Australian teams to hold the rights and technical ability to train, inspect and run their own models, while research partners retain control of their data.</p>
-<a href="sovereign-ai.html">Our commitments →</a></div></section>
+<section class="wrap grid"><div><small>Work with us</small><h2>Tell us what a wrong structure costs you</h2></div>
+<div><p>We are looking for a small number of RNA teams to help shape what we measure next. If you choose constructs, plan experiments or design molecules around predicted structures, we would like to hear how you decide which prediction to believe.</p>
+<div class="actions"><a class="button" href="contact.html">Start a conversation <b>→</b></a><a href="sovereign-ai.html">Who controls the model? →</a></div></div></section>
 </main>
 <footer class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="">Neural Gene</a><a href="#top">Back to top ↑</a></footer>
 </body></html>
