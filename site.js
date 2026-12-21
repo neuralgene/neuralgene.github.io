@@ -1,3 +1,4 @@
+if (document.querySelector('.tools')) {
 const search = document.querySelector('input');
 const area = document.querySelector('select');
 const works = [...document.querySelectorAll('li[data-area]')];
@@ -22,8 +23,10 @@ document.querySelector('button').addEventListener('click', () => {
   search.focus();
 });
 filterWorks();
+}
 
 // Decorative torus knot, projected and depth sorted. No molecular coordinates.
+if (document.querySelector('canvas')) {
 const ctx = document.querySelector('canvas').getContext('2d');
 ctx.scale(2, 2);
 ctx.translate(310, 259);
@@ -44,4 +47,5 @@ for (const p of points.sort((a,b)=>a.z-b.z)) {
   ctx.beginPath();
   ctx.arc(p.x,p.y,p.accent?3:p.edge?2:1.32+p.z*.003,0,2*Math.PI);
   ctx.fill();
+}
 }
